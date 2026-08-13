@@ -1,6 +1,6 @@
 # EV Voice Assistant
 
-Open `index.html` in **Chrome** or **Microsoft Edge**, click **Start listening**, and allow microphone access. Then say:
+Open `EVIE.VOICE` in **Chrome** or **Microsoft Edge**, click **Start listening**, and allow microphone access. Then say:
 
 > Hey Evie, what time is it?
 
