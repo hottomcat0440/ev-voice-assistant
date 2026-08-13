@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b12" />
+  <meta name="description" content="EV Voice Assistant is a browser-based personal voice assistant with a customizable wake name and spoken responses." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="EV Voice Assistant" />
+  <meta property="og:description" content="A personal browser-based voice assistant." />
+  <title>EV Voice Assistant</title>
+  <style>
+    :root { --bg:#080b12; --panel:#101621; --line:rgba(195,218,255,.13); --text:#f1f5ff; --muted:#8894aa; --cyan:#65e6ff; --violet:#9b8cff; --green:#80f0ba; }
+    * { box-sizing:border-box } body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(circle at 50% 26%,#17294a 0%,#0b1020 32%,var(--bg) 72%); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; overflow-x:hidden; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.28; background-image:linear-gradient(rgba(118,185,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(118,185,255,.06) 1px,transparent 1px); background-size:46px 46px; mask-image:radial-gradient(circle at 50% 38%,black,transparent 70%); }
+    .app { width:min(1120px,calc(100% - 40px)); margin:auto; padding:28px 0 36px; position:relative; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:44px; } .brand { display:flex; align-items:center; gap:11px; font-weight:760; letter-spacing:.19em; font-size:.83rem; } .brand-mark { width:28px;height:28px;border:1px solid var(--cyan);border-radius:50%;position:relative;box-shadow:0 0 23px #47d6ff99; } .brand-mark:after { content:"";position:absolute;inset:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan); }
+    .status { display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.77rem;letter-spacing:.08em;text-transform:uppercase; } .dot {width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green); }
+    .hero { text-align:center; } .eyebrow { color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase; } h1 { max-width:760px;margin:18px auto 8px;font-size:clamp(2.5rem,7vw,5.8rem);line-height:.98;letter-spacing:-.07em; } h1 span { background:linear-gradient(90deg,var(--cyan),#d5e9ff 52%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent; } .sub { margin:0 auto;color:var(--muted);font-size:1.05rem;max-width:490px;line-height:1.65; }
+    .orb-wrap { height:300px;display:grid;place-items:center;position:relative;margin:6px 0 10px; } .orb-wrap:before,.orb-wrap:after { content:"";position:absolute;border-radius:50%;border:1px solid rgba(114,220,255,.22); } .orb-wrap:before { width:270px;height:270px;animation:spin 16s linear infinite; } .orb-wrap:after {width:205px;height:205px;border-style:dashed;animation:spin 11s linear reverse infinite;}.orb {width:138px;height:138px;border-radius:50%;cursor:pointer;border:1px solid rgba(210,245,255,.8);background:radial-gradient(circle at 35% 30%,#d5fbff,#68dbff 21%,#2754bd 56%,#16165a 79%);box-shadow:0 0 22px #52dfff,0 0 75px #3972ff88,inset 0 0 34px #baf7ff;position:relative;transition:.25s transform,.25s box-shadow;}.orb:hover {transform:scale(1.07)}.orb:before {content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(114,226,255,.37);}.orb.listening {animation:pulse 1.1s ease-in-out infinite;box-shadow:0 0 35px #5ce4ff,0 0 100px #5c78ffcc,inset 0 0 34px #e7feff;}.orb.thinking {animation:spin 1.2s linear infinite;}
+    .prompt { font-size:.95rem;min-height:28px;color:#d4dded; }.prompt b {color:var(--cyan)} .controls {display:flex;justify-content:center;gap:10px;margin:15px 0 38px;}.button {appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text);padding:11px 15px;border-radius:9px;cursor:pointer;font:600 .78rem inherit;letter-spacing:.04em;transition:.2s;}.button:hover {border-color:var(--cyan);background:rgba(83,217,255,.09)}.button.primary {background:var(--cyan);color:#06111b;border-color:var(--cyan)}
+    .grid { display:grid;grid-template-columns:1.35fr .65fr;gap:16px; } .card {background:linear-gradient(140deg,rgba(20,30,47,.87),rgba(12,16,27,.82));border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);}.conversation {padding:18px;min-height:220px}.card-head {display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.71rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.clear {background:none;border:0;color:var(--muted);cursor:pointer;font:inherit}.clear:hover {color:var(--cyan)}.log {display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:auto;padding-right:4px}.msg {max-width:88%;padding:11px 13px;border-radius:11px;font-size:.9rem;line-height:1.45}.msg.user {align-self:flex-end;background:#26335a;color:#ebf2ff;border-bottom-right-radius:2px}.msg.assistant {align-self:flex-start;background:rgba(100,229,255,.08);border:1px solid rgba(100,229,255,.12);color:#dceafa;border-bottom-left-radius:2px}.msg small {display:block;color:#90a0b8;font-size:.65rem;margin-bottom:3px;text-transform:uppercase;letter-spacing:.08em}.side {padding:18px}.metric {padding:12px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.metric-label{font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.metric-value{font-size:1rem;margin-top:5px;color:#dbeaff}.wake{color:var(--green)}.note {font-size:.78rem;color:var(--muted);line-height:1.55;margin-top:16px}.field {width:100%;margin-top:7px;padding:10px 11px;color:var(--text);background:#0a101c;border:1px solid var(--line);border-radius:8px;font:inherit}.field:focus{outline:1px solid var(--cyan)}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.12);filter:brightness(1.3)}} @media(max-width:720px){.app{width:min(100% - 24px,600px)}header{margin-bottom:32px}.orb-wrap{height:260px}.grid{grid-template-columns:1fr}.side{order:-1}h1{font-size:3.2rem}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand"><i class="brand-mark"></i> EV VOICE ASSISTANT</div><div class="status"><i class="dot" id="statusDot"></i><span id="status">system ready</span></div></header>
+    <section class="hero">
+      <div class="eyebrow">Personal voice intelligence</div>
+      <h1>Meet your <span>always-on</span> assistant.</h1>
+      <p class="sub">Say the wake name, then ask. EVIE listens, thinks, and speaks back—right from your browser.</p>
+      <div class="orb-wrap"><button class="orb" id="orb" aria-label="Start listening"></button></div>
+      <div class="prompt" id="prompt">Press the orb or say <b>“Hey Evie”</b> to begin.</div>
+      <div class="controls"><button class="button primary" id="listenButton">Start listening</button><button class="button" id="voiceButton">Voice: On</button></div>
+    </section>
+    <section class="grid">
+      <article class="card conversation"><div class="card-head"><span>Conversation stream</span><button class="clear" id="clear">Clear</button></div><div class="log" id="log"><div class="msg assistant"><small>EVIE</small>Hi. I’m online and ready when you are. Try saying “Hey Evie, what can you do?”</div></div></article>
+      <aside class="card side"><div class="card-head"><span>Assistant core</span></div><div class="metric"><div class="metric-label">Wake name</div><input class="field" id="wakeName" value="Evie" maxlength="16" /></div><div class="metric"><div class="metric-label">Listening mode</div><div class="metric-value wake" id="mode">Standby</div></div><div class="metric"><div class="metric-label">Browser speech</div><div class="metric-value" id="speechSupport">Checking…</div></div><p class="note">Keep this tab open for hands-free wake detection. Speech recognition is best supported in Chrome and Edge.</p></aside>
+    </section>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const orb = $('orb'), prompt = $('prompt'), log = $('log'), mode = $('mode'), status = $('status');
+    const listenButton = $('listenButton'), voiceButton = $('voiceButton'), wakeName = $('wakeName');
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition, isListening = false, waitingForCommand = false, voiceOn = true, restartTimer;
+    const now = () => new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    function add(text, who){ const el=document.createElement('div'); el.className='msg '+who; el.innerHTML=`<small>${who === 'user' ? 'YOU' : 'EVIE'} · ${now()}</small>${escapeHtml(text)}`; log.append(el); log.scrollTop=log.scrollHeight; }
+    function escapeHtml(v){return v.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+    function say(text){ add(text,'assistant'); if(!voiceOn || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.91; u.pitch=1.24; u.volume=.94; const voices=speechSynthesis.getVoices(); const preferred=/Jenny.*Natural|Aria.*Natural|Ava.*Natural|Samantha|Serena|Jenny|Aria|Ava|Zira|Karen|Moira|Tessa|Google US English Female/i; u.voice=voices.find(v=>preferred.test(v.name)) || voices.find(v=>/^en(-|_)/i.test(v.lang) && /female|natural/i.test(v.name)) || voices.find(v=>/^en(-|_)/i.test(v.lang)) || voices[0]; speechSynthesis.speak(u); }
+    function respond(q){ const t=q.toLowerCase().replace(/[?!.,]/g,'').trim(); let a;
+      if(/what can you do|help|capabilities/.test(t)) a='I can listen for your wake name, answer simple questions, tell you the time or date, search the web, and keep the conversation flowing. I work best as a fast voice interface.';
+      else if(/what time|current time|time is it/.test(t)) a=`It’s ${new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}.`;
+      else if(/what.*date|todays date|day is it/.test(t)) a=`Today is ${new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})}.`;
+      else if(/search for|look up|google/.test(t)){ const term=q.replace(/.*?(search for|look up|google)/i,'').trim(); if(term){ window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank','noopener'); a=`I’ve opened a search for ${term}.`; } else a='Tell me what you would like me to search for.'; }
+      else if(/hello|hi |hey /.test(t)) a='Hello. What would you like to explore?';
+      else if(/your name|who are you/.test(t)) a='I’m Evie, your browser-based personal voice assistant.';
+      else if(/thank/.test(t)) a='You’re welcome.';
+      else a=`I heard: “${q}”. I’m running in local assistant mode, so I can handle voice controls, quick answers, time, date, and web searches. Ask “what can you do?” to see examples.`;
+      say(a); }
+    function setVisual(kind){ orb.classList.toggle('listening',kind==='listening');orb.classList.toggle('thinking',kind==='thinking'); mode.textContent=kind==='listening'?'Listening':kind==='thinking'?'Thinking':'Standby'; status.textContent=kind==='listening'?'listening':kind==='thinking'?'processing':'system ready'; prompt.innerHTML=kind==='listening'?'Listening for <b>“Hey '+escapeHtml(wakeName.value || 'Evie')+'”</b>…':kind==='thinking'?'<b>Processing</b> your request…':'Press the orb or say <b>“Hey '+escapeHtml(wakeName.value || 'Evie')+'”</b> to begin.'; }
+    function start(){ if(!SpeechRecognition){ say('Speech recognition is not available in this browser. Please use Chrome or Edge.'); return; } if(isListening)return; recognition = new SpeechRecognition(); recognition.continuous=true; recognition.interimResults=true; recognition.lang='en-US'; isListening=true; setVisual('listening'); listenButton.textContent='Listening…';
+      recognition.onresult=e=>{ let interim='', final=''; for(let i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) final+=e.results[i][0].transcript; else interim+=e.results[i][0].transcript; } if(interim) prompt.textContent=interim; if(final) handle(final.trim()); };
+      recognition.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ isListening=false; setVisual('standby'); listenButton.textContent='Start listening'; say('Microphone access is needed for voice mode. Please allow it and try again.'); } };
+      recognition.onend=()=>{ if(isListening){ clearTimeout(restartTimer); restartTimer=setTimeout(()=>{try{recognition.start()}catch(_){}},350); } }; recognition.start(); }
+    function stop(){isListening=false;waitingForCommand=false;clearTimeout(restartTimer);if(recognition)recognition.stop();setVisual('standby');listenButton.textContent='Start listening';}
+    function handle(text){ const name=(wakeName.value||'Evie').toLowerCase().trim(), lower=text.toLowerCase(); const at=lower.indexOf(name); if(at>=0){ const after=text.slice(at+name.length).replace(/^[,!.\s]+/,''); waitingForCommand=true; if(after){ add(after,'user'); setVisual('thinking'); setTimeout(()=>{respond(after);waitingForCommand=false;setVisual('listening');},400); }else{ say('I’m listening.'); prompt.textContent='Go ahead — I’m listening.'; } }else if(waitingForCommand){add(text,'user');setVisual('thinking');setTimeout(()=>{respond(text);waitingForCommand=false;setVisual('listening');},400);} }
+    orb.addEventListener('click',()=>isListening?stop():start()); listenButton.addEventListener('click',()=>isListening?stop():start()); voiceButton.addEventListener('click',()=>{voiceOn=!voiceOn;voiceButton.textContent='Voice: '+(voiceOn?'On':'Off');}); $('clear').addEventListener('click',()=>log.innerHTML='');
+    $('speechSupport').textContent=SpeechRecognition?'Available':'Not supported'; if(!SpeechRecognition) $('speechSupport').style.color='#ffb0b8';
+  </script>
+</body>
+</html>
